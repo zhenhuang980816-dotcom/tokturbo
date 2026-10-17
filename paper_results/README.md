@@ -1,0 +1,19 @@
+# Results of the paper
+
+Every table, number and result figure of the paper and of the supplementary material is computed from these files by `bash run/paper.sh`. A complete rerun with `run/*.sh` writes the same layout to `runs/`. In file names, `<res>` is the image size (256 or 384), and `<tag>` is `<set>__<mode>__n<codewords>[__<mod>_r<rate>]<suffix>`, with the data set (`imagenetv2`, `coco`, `kodak`), the priors (`cond` with the class label, `uncond` without), the number of codewords (images times channel realizations, e.g. Kodak 24 x 8 = 192), the link when it is not QPSK at rate 1/2, and the experiment.
+
+| Folder | Content | Written by |
+| --- | --- | --- |
+| `receivers/` | `turbo<res>__<tag>.json`: per Es/N0 the token error rate (`ter`), the fraction of images with a token error (`image_err`) and the LPIPS of every receiver, the TER after every call of the prior in TokTurbo (`turbo_ter_by_outer`), the mean number of calls and the fraction of codewords still unsolved after the budget (`turbo_rounds`), the time per image of every receiver in ms (`ms_per_image`), and with `--trace_mi` the measured EXIT trajectory and the context of the first call on the BP output | `scripts/run_receivers.py` |
+| `errors/` | `errors<res>__<tag>.npz`: number of wrong tokens of every codeword for every receiver and Es/N0 (`<receiver>@<Es/N0>`), the image index of every codeword (`sel`), the data set and the number of tokens per image | `scripts/run_receivers.py` |
+| `quality/` | `metrics256__<tag>.json`: mean PSNR, LPIPS, DISTS and CLIP similarity per receiver and Es/N0, and of the error-free tokens (`vq`) | `scripts/quality_metrics.py` |
+| `exit/` | `exit256__<tag>.json`: transfer functions of the priors (`prior`, keys `true`, `lik_tau<t>` for the first call, `fused_tau<t>` for the later calls, `free` for the empty context, `frac<f>` for a fraction f of true tokens; `lik` and `fused` for the raster prior), the reliable and wrong fractions of the contexts (`rel_stats`) and the code (`ldpc`, per Es/N0). `exit_code__imagenetv2__dv<d>.json`: the code of information-node degree d. `theory_rho.json`: the Gaussian model of Proposition 1 | `scripts/run_receivers.py --exit`, `scripts/code_exit.py`, `scripts/gaussian_context.py` |
+| `code_length/` | `per_image_imagenetv2_uncond.json`, `per_image_coco.json`: code length of every test image under the raster prior (bits per token). `ce256_raster_anyorder.json`, `ce256_mg<s>.json`: cross-entropies of the priors under the raster context and under the colored context of the true tokens, for the masked prior of 142M (`B`), 69M (`S`) and 23M (`T`) parameters | `scripts/code_length.py`, `scripts/cross_entropy.py` |
+| `example/` | `worked_example.json`: the worked example of Fig. 3 on one ImageNetV2 test image at 0.6 dB, i.e. the first call of SSP on one token (input LLRs, likelihood, prior and posterior of the most likely indices, extrinsic LLRs) and the maps of the color classes, of the reliable tokens and of the correct tokens after BP and after every call | `scripts/worked_example.py` |
+
+Experiments (`<suffix>`): `_main_p<k>` the main sweeps, split into parts of Es/N0; `_se_p<k>` QPSK at rate 2/3 and 16QAM at rate 1/2; `_trace` the measured trajectory; `_abl_*` the ablations of RCC in Table II; `_val_t<tau>_g<gamma>` the validation of Table III; `_tau<t>`, `_mgT`, `_mgS` the further thresholds and the masked priors of 23M and 69M parameters; `_dv4*` the code of information-node degree 4; `_rayleigh*` Rayleigh fast fading; `_cens_a`, `_cens_b` the censored images sent again from -2.0 dB.
+
+Notes on the files:
+
+- The decoded tokens of the runs are not stored. The error files count, for every codeword, the tokens that differ from the tokens of the original image, which is all that the thresholds, the bootstrap intervals and the image-level analysis need.
+- The pictures of Fig. 3 and the visual examples of Figs. 6 and 19 contain test images and are not stored.

@@ -1,0 +1,18 @@
+# TokTurbo: Generative Turbo Decoding for Visual Token Communication
+# Python 3.12. The paper used torch 2.9.1 with CUDA 12.6 (https://download.pytorch.org/whl/cu126).
+
+# paper tools and analysis (CPU); the figures of the paper were drawn with matplotlib 3.10.9
+numpy
+scipy
+matplotlib==3.10.9
+
+# receivers, priors and metrics (GPU)
+torch==2.9.1
+torchvision==0.24.1
+transformers==5.19.0
+safetensors
+huggingface_hub
+einops==0.8.1
+pillow
+lpips
+piq
