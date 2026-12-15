@@ -1,5 +1,7 @@
 # TokTurbo: Generative Turbo Decoding for Visual Token Communication
 
+**Author:** Huang Zhen | **Last modified:** 2026-12-15
+
 This repository contains the code and the result data of the paper. An image is sent as the discrete indices of a visual tokenizer (LlamaGen VQ-16, 14 bits per token) over a standard digital link, one IRA LDPC codeword per image. TokTurbo is a receiver in which a frozen visual-token generator and the LDPC decoder exchange extrinsic information, while the transmitter remains unchanged. The code implements:
 
 - **The soft-in soft-out prior (SSP)**: token likelihoods from the bit LLRs of the code, the fusion with the prediction of the generator into the token posterior, and the extrinsic LLR of every bit, for an any-order generator (RandAR), a masked generator (Halton-MaskGIT) and a raster generator (LlamaGen) with its causal context.
